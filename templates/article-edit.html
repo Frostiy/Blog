@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Article</title>
+</head>
+<body>
+<h1>Edit Article</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Title: <input type="text" name="title" value="{{ article.title }}" required></p>
+    <p>Content: <textarea name="context" required>{{ article.context }}</textarea></p>
+    <p>Tags (space separated): <input type="text" name="tags" value="{% for t in article.tags.all %}{{ t.name }} {% endfor %}"></p>
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'my-articles' %}">Back to My Articles</a>
+</body>
+</html>

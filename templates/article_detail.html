@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ article.title }}</title>
+</head>
+<body>
+
+<h1>{{ article.title }}</h1>
+<p>
+    Author: {{ article.author.username }} <br>
+    Date: {{ article.created_at }}
+</p>
+
+<hr>
+
+<p>{{ article.context }}</p>
+
+<hr>
+
+<p>Tags:
+{% for tag in article.tags.all %}
+    #{{ tag.name }}
+{% endfor %}
+</p>
+
+<a href="{% url 'home' %}">Back to all articles</a>
+
+</body>
+</html>

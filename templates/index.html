@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Articles</title>
+</head>
+<body>
+
+<h1>All articles</h1>
+
+{% if user.is_authenticated %}
+    <p>
+        Logged in as {{ user.username }} |
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+<a href="{% url 'my-articles' %}">My Articles</a>
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+{% endif %}
+
+<hr>
+
+{% for article in articles %}
+    <h3>{{ article.title }}</h3>
+    <p>
+        Author: {{ article.author.username }} <br>
+        Date: {{ article.created_at }}
+    </p>
+
+    <a href="{% url 'article-detail' article.slug %}">Read more</a>
+
+    <hr>
+
+{% endfor %}
+
+</body>
+</html>

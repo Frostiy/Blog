@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Articles</title>
+</head>
+<body>
+
+<h1>My Articles</h1>
+
+
+    {% for article in articles %}
+        <h3>{{ article.title }}</h3>
+        <a href="{% url 'article-detail' article.slug %}">Read</a> |
+        <a href="{% url 'article-edit' article.slug %}">Edit</a> |
+        <a href="{% url 'article-delete' article.slug %}">Delete</a> |
+        <hr>
+    {% endfor %}
+
+
+
+
+<h1>Create New Article</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Title: <input type="text" name="title" required></p>
+    <p>Content: <textarea name="context" required></textarea></p>
+    <p>Tags: <input type="text" name="tags"></p>
+    <button type="submit">Create</button>
+</form>
+
+
+<a href="{% url 'home' %}">Back to all articles</a>
+
+</body>
+</html>
